@@ -33,9 +33,9 @@ public class ProjectRepositoryIntegrationTest {
         Project newProject = new Project(randomAlphabetic(6), LocalDate.now());
         projectRepository.save(newProject);
 
-        Optional<Project> retreivedProject = projectRepository.findById(newProject.getId());
+        Optional<Project> retrievedProject = projectRepository.findById(newProject.getId());
 
-        assertEquals(retreivedProject.get(), newProject);
+        assertEquals(retrievedProject.get(), newProject);
     }
 
     @Test
@@ -43,8 +43,8 @@ public class ProjectRepositoryIntegrationTest {
         Project newProject = new Project(randomAlphabetic(6), LocalDate.now());
         projectRepository.save(newProject);
 
-        Optional<Project> retreivedProject = projectRepository.findByName(newProject.getName());
-        assertEquals(retreivedProject.get(), newProject);
+        Optional<Project> retrievedProject = projectRepository.findByName(newProject.getName());
+        assertEquals(retrievedProject.get(), newProject);
     }
 
     @Test
@@ -59,11 +59,11 @@ public class ProjectRepositoryIntegrationTest {
         Project newProject2 = new Project(randomAlphabetic(6), LocalDate.now());
         projectRepository.save(newProject2);
 
-        List<Project> retreivedProjects = projectRepository.findByDateCreatedBetween(LocalDate.now()
+        List<Project> retrievedProjects = projectRepository.findByDateCreatedBetween(LocalDate.now()
                 .minusDays(1),
                 LocalDate.now()
                         .plusDays(1));
 
-        assertThat(retreivedProjects).contains(newProject, newProject2);
+        assertThat(retrievedProjects).contains(newProject, newProject2);
     }
 }

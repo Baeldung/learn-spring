@@ -32,14 +32,14 @@ public class ProjectRepositoryIntegrationTest {
         Project newProject = new Project(randomAlphabetic(6), LocalDate.now());
         newProject = projectRepository.save(newProject);
 
-        Optional<Project> retreivedProject = projectRepository.findById(newProject.getId());
+        Optional<Project> retrievedProject = projectRepository.findById(newProject.getId());
 
-        assertEquals(retreivedProject.get(), newProject);
+        assertEquals(retrievedProject.get(), newProject);
     }
 
     @Test
     public void givenNonExistingId_whenFindById_thenEmptyOptional() {
-        Optional<Project> retreivedProject = projectRepository.findById(99L);
-        assertThat(retreivedProject).isEmpty();
+        Optional<Project> retrievedProject = projectRepository.findById(99L);
+        assertThat(retrievedProject).isEmpty();
     }
 }

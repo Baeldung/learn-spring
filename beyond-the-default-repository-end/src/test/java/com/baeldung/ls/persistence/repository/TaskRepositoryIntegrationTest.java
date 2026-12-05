@@ -29,9 +29,9 @@ public class TaskRepositoryIntegrationTest {
         taskRepository.save(task3);
         taskRepository.save(task4);
 
-        List<Task> retreivedTasks = taskRepository.findByNameMatches("High");
+        List<Task> retrievedTasks = taskRepository.findByNameMatches("High");
 
-        assertThat(retreivedTasks)
+        assertThat(retrievedTasks)
                 .contains(task3, task4);
     }
 }

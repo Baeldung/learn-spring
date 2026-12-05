@@ -33,9 +33,9 @@ public class ListProjectRepositoryIntegrationTest {
         Project newProject = new Project(randomAlphabetic(6), LocalDate.now());
         listProjectRepository.save(newProject);
 
-        Optional<Project> retreivedProject = listProjectRepository.findById(newProject.getId());
+        Optional<Project> retrievedProject = listProjectRepository.findById(newProject.getId());
 
-        assertEquals(retreivedProject.get(), newProject);
+        assertEquals(retrievedProject.get(), newProject);
     }
 
     @Test
