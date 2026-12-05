@@ -1,17 +1,17 @@
 package com.baeldung.ls.web
 
 import com.baeldung.ls.web.JsonWriter.asJsonString
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import org.hamcrest.Matchers
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc
 import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.post
+import tools.jackson.databind.cfg.DateTimeFeature
+import tools.jackson.module.kotlin.jacksonMapperBuilder
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 
@@ -53,11 +53,10 @@ class ProjectControllerIntegrationTest(@Autowired val mvc: MockMvc) {
 }
 
 object JsonWriter {
-    private val mapper = jacksonObjectMapper().apply {
-        registerModule(JavaTimeModule())
-        disable(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-        dateFormat = SimpleDateFormat("dd-MM-yyyy")
-    }
+    private val mapper = jacksonMapperBuilder()
+        .disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
+        .defaultDateFormat(SimpleDateFormat("dd-MM-yyyy"))
+        .build()
 
     fun asJsonString(obj: Any): String =
         mapper.writerFor(ProjectDto::class.java).writeValueAsString(obj)
