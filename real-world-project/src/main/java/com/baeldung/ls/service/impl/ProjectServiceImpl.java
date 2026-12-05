@@ -15,9 +15,6 @@ public class ProjectServiceImpl implements IProjectService {
     @Autowired
     private IProjectRepository projectRepository;
 
-    public ProjectServiceImpl() {
-    }
-
     public ProjectServiceImpl(IProjectRepository projectRepository) {
         this.projectRepository = projectRepository;
     }
