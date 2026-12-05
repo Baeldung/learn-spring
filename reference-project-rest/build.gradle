@@ -1,5 +1,5 @@
 plugins {
-    id 'org.springframework.boot' version '3.0.5'
+    id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.0.11.RELEASE'
     id 'java'
     id 'maven-publish'
@@ -8,7 +8,10 @@ plugins {
 group = 'com.baeldung'
 version = '0.1.0-SNAPSHOT'
 description = 'reference-project-rest'
-sourceCompatibility = '1.8'
+
+java {
+    sourceCompatibility = '27'
+}
 
 repositories {
     mavenCentral()
@@ -44,7 +47,7 @@ publishing {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     runtimeOnly 'com.h2database:h2'
     testImplementation ('org.springframework.boot:spring-boot-starter-test') {
         exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
